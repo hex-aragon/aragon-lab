@@ -4,3 +4,4 @@ out/
 .env*
 *.local
 automation/content/bgm.mp3
+*.zip
