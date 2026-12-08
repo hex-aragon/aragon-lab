@@ -1,7 +1,7 @@
 /*!
  * Aragon Lab 공통 위젯: 구독 폼 + 다른 작품 보기
  * 사용법 (각 서비스의 </body> 직전):
- *   <script src="https://<허브 주소>/widget/aragon.js" charset="utf-8" data-service="seoye" data-topic="hanja" defer></script>
+ *   <script src="https://aragon-lab.vercel.app/widget/aragon.js" charset="utf-8" data-service="seoye" data-topic="hanja" defer></script>
  * 옵션:
  *   data-service  projects.json의 id (자기 자신은 추천에서 제외)
  *   data-topic    구독 기본 주제: fortune | hanja | english | game | dev

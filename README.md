@@ -37,7 +37,7 @@ npm run project -- remove acme
 
 ## 3. 허브 배포 (Vercel)
 
-1. 이 저장소를 Vercel 에 Import → Framework: **Other**, 설정은 `vercel.json` 이 처리합니다.
+1. 배포됨: https://aragon-lab.vercel.app (Vercel 팀 0xaragon90s-projects, 프로젝트 aragon-lab). 운영 주소만 공개, 미리보기 주소는 Vercel 로그인 보호.
 2. 구독 저장소 만들기: `tools/subscribe-sheet.gs` 상단 안내대로 Google 시트 + Apps Script 웹앱을 배포합니다.
 3. Vercel 환경 변수
    | 이름 | 값 |
@@ -52,7 +52,7 @@ npm run project -- remove acme
 `</body>` 바로 앞에 한 줄:
 
 ```html
-<script src="https://<허브 주소>/widget/aragon.js" charset="utf-8" data-service="seoye" data-topic="hanja" defer></script>
+<script src="https://aragon-lab.vercel.app/widget/aragon.js" charset="utf-8" data-service="seoye" data-topic="hanja" defer></script>
 ```
 
 | 서비스 | data-service | data-topic |
