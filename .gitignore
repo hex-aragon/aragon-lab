@@ -1,0 +1,6 @@
+node_modules/
+out/
+.vercel/
+.env*
+*.local
+automation/content/bgm.mp3

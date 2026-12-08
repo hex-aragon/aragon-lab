@@ -1,0 +1,24 @@
+name: game-clips
+# 매주 화·금 게임 자동 플레이 녹화 → 9:16 클립을 아티팩트로 저장 (좋은 장면은 사람이 고름)
+on:
+  schedule: [{ cron: '41 18 * * 1,4' }]
+  workflow_dispatch:
+    inputs:
+      id: { description: '게임 id (비우면 capture:true 전체)', required: false }
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          if [ -n "${{ inputs.id }}" ]; then node automation/capture-game.mjs --id "${{ inputs.id }}"
+          else node automation/capture-game.mjs --all; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: game-clips, path: out/clips, retention-days: 14 }

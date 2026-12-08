@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aragon Lab</title>
+<meta name="description" content="혼자서 AI와 함께 서비스와 게임을 만들고 운영하는 1인 스튜디오. 운세·한자·영어 학습 서비스와 브라우저 게임, 개발자 도구, 기관 웹 구축 사례를 한곳에서 볼 수 있습니다.">
+<meta name="claude:search" content="1인 개발 스튜디오의 허브 웹사이트입니다. 운영 중인 서비스와 브라우저 게임을 분야별로 찾아 실행하고, 관심 주제를 골라 소식 구독을 신청하며, 기관 웹 구축 사례를 볼 수 있습니다. 포트폴리오 사이트, 회사 소개 페이지, 랜딩 페이지에 해당합니다.">
+<meta property="og:title" content="Aragon Lab">
+<meta property="og:description" content="AI와 함께 만드는 서비스와 게임, 한곳에서.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">Aragon Lab</a>
+  <nav class="links" aria-label="주요 메뉴">
+    <a href="#works">작품</a><a href="#subscribe">구독</a><a href="#clients" id="nav-clients">구축 사례</a><a href="#about">소개</a>
+  </nav>
+</header>
+
+<section class="hero band">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>AI와 함께 만든 서비스와 게임을 한곳에서</h1>
+      <p class="lead" id="tagline">혼자서 AI와 함께 서비스와 게임을 만들고 운영하는 1인 스튜디오</p>
+      <div class="stats" id="stats"></div>
+      <div class="cta">
+        <a class="btn primary" href="#subscribe">새 작품 소식 받기</a>
+        <a class="btn" id="yt-link" href="#" hidden>유튜브에서 제작기 보기</a>
+      </div>
+    </div>
+    <div class="board" id="board" aria-label="대표 작품"></div>
+  </div>
+</section>
+
+<section class="band" id="works">
+  <div class="wrap">
+    <h2>지금 바로 실행해 볼 수 있는 작품</h2>
+    <div class="filters" id="filters" role="tablist" aria-label="분야"></div>
+    <div class="grid" id="list"></div>
+  </div>
+</section>
+
+<section class="band sub" id="subscribe">
+  <div class="wrap sub-grid">
+    <div>
+      <h2>새 작품과 제작기를 가장 먼저 받아 보세요</h2>
+      <p>관심 있는 주제만 고르면 그 주제의 소식만 보냅니다. 광고 메일은 보내지 않고, 언제든 메일 하단에서 해지할 수 있습니다.</p>
+      <p class="alt-ch" id="alt-ch"></p>
+    </div>
+    <form id="subform" class="form" novalidate>
+      <label for="email">이메일</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
+      <fieldset>
+        <legend>받고 싶은 소식</legend>
+        <div class="chips" id="topics"></div>
+      </fieldset>
+      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input id="consent" type="checkbox" required> <span>이메일 주소와 관심 주제를 소식 발송 목적으로 수집·이용하는 데 동의합니다(해지 시 즉시 삭제).</span></label>
+      <button class="btn primary" type="submit">구독하기</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="clients">
+  <div class="wrap">
+    <h2>기관·기업 웹 구축 사례</h2>
+    <p>직접 기획하고 개발한 기관 웹서비스입니다.</p>
+    <div class="grid" id="client-list"></div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2>작게 만들고, 빨리 내보이고, 반응이 오는 것에 집중합니다</h2>
+      <p>Aragon Lab은 AI 코딩 도구로 아이디어를 며칠 안에 실제로 써 볼 수 있는 서비스로 만들고, 쓰는 사람의 반응을 보며 키워 가는 스튜디오입니다. 만드는 과정은 유튜브에 그대로 공개합니다.</p>
+    </div>
+    <div id="biz" hidden>
+      <h3>함께 일하기</h3>
+      <p>웹서비스 구축, AI 자동화 도입, 사내 교육 문의를 받습니다.</p>
+      <p id="contact"></p>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>© <span id="yr"></span> Aragon Lab · <a id="gh" href="https://github.com/hex-aragon">GitHub</a></p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

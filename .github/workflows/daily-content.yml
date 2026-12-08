@@ -1,0 +1,37 @@
+name: daily-content
+# 매일 05:23 KST 오늘의 한자·운세 쇼츠 생성 → (비밀값이 있으면) YouTube 비공개 업로드
+# 사람이 할 일: YouTube 스튜디오에서 확인 → 목소리/자막 한 줄 추가 → 예약 공개
+on:
+  schedule: [{ cron: '23 20 * * *' }]
+  workflow_dispatch:
+    inputs:
+      date: { description: '날짜(YYYY-MM-DD, 비우면 오늘)', required: false }
+permissions:
+  contents: read
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    env:
+      HUB_URL: ${{ vars.HUB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk ffmpeg >/dev/null
+      - run: npx playwright install chromium
+      - id: d
+        run: echo "date=${{ inputs.date || '' }}" >> "$GITHUB_OUTPUT"
+      - run: |
+          D="${{ steps.d.outputs.date }}"; [ -z "$D" ] && D=$(TZ=Asia/Seoul date +%F)
+          echo "DAY=$D" >> "$GITHUB_ENV"
+          node automation/daily-card.mjs --type hanja --date "$D"
+          node automation/daily-card.mjs --type fortune --date "$D"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'shorts-${{ env.DAY }}', path: 'out/daily/${{ env.DAY }}', retention-days: 14 }
+      - name: YouTube 비공개 업로드
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node automation/youtube-upload.mjs --dir "out/daily/$DAY"

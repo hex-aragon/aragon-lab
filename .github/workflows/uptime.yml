@@ -1,0 +1,34 @@
+name: uptime
+# 매일 09:17 KST 모든 서비스 주소 점검 → 실패하면 "서비스 장애" 이슈를 열거나 갱신
+on:
+  schedule: [{ cron: '17 0 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - id: links
+        run: node automation/check-links.mjs
+      - name: 장애 이슈 열기/갱신
+        if: steps.links.outputs.failed != '0'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh label create uptime --color e6261f --force >/dev/null 2>&1 || true
+          n=$(gh issue list --label uptime --state open --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file out/links.md
+          else gh issue create --title "서비스 응답 실패 ${{ steps.links.outputs.failed }}건" --label uptime --body-file out/links.md; fi
+      - name: 모두 정상이면 열린 장애 이슈 닫기
+        if: steps.links.outputs.failed == '0'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for n in $(gh issue list --label uptime --state open --json number -q '.[].number'); do
+            gh issue close "$n" --comment "모든 서비스가 다시 정상 응답합니다."; done
+      - uses: actions/upload-artifact@v4
+        with: { name: links, path: out/links.*, retention-days: 14 }

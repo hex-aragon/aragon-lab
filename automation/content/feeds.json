@@ -1,0 +1,10 @@
+{
+  "_note": "STATEROOT 주간 브리핑에 쓸 RSS/Atom 주소입니다. 실제로 읽는 소스로 바꿔 쓰세요. 가져오지 못한 피드는 리포트에 표시됩니다.",
+  "days": 7,
+  "maxItemsPerFeed": 8,
+  "feeds": [
+    { "name": "Ethereum Foundation Blog", "url": "https://blog.ethereum.org/feed.xml" },
+    { "name": "GitHub Blog", "url": "https://github.blog/feed/" },
+    { "name": "Vitalik Buterin", "url": "https://vitalik.eth.limo/feed.xml" }
+  ]
+}

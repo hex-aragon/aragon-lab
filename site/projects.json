@@ -1,0 +1,43 @@
+{
+  "studio": {
+    "name": "Aragon Lab",
+    "tagline": "혼자서 AI와 함께 서비스와 게임을 만들고 운영하는 1인 스튜디오",
+    "youtube": "",
+    "kakaoChannel": "",
+    "github": "https://github.com/hex-aragon",
+    "contactEmail": ""
+  },
+  "monetization": {
+    "enabled": false,
+    "note": "면책 결정 전까지 false 유지. true로 바꾸면 후원·문의(외주/교육) 영역이 열립니다."
+  },
+  "projects": [
+    { "id": "saju", "name": "삼경 운세마을", "tagline": "사주·별자리·타로와 수호신 캐릭터로 보는 2027 운세", "category": "생활", "tier": "A", "url": "https://saju-spectrum.vercel.app", "topics": ["fortune"], "featured": true, "visible": true, "section": "service", "appsInToss": "준비 중" },
+    { "id": "seoye", "name": "먹빛", "tagline": "하루 세 글자 한자 학습과 디지털 서예 카드", "category": "학습", "tier": "A", "url": "https://seoye.vercel.app", "topics": ["hanja"], "featured": true, "visible": true, "section": "service", "appsInToss": "준비 중" },
+    { "id": "cuetalk", "name": "CueTalk", "tagline": "오픽 말하기 1분 미션과 녹음 복습", "category": "학습", "tier": "A", "url": "https://cuetalk-english-lab.vercel.app", "topics": ["english"], "featured": true, "visible": true, "section": "service" },
+    { "id": "abyssal", "name": "ABYSSAL", "tagline": "고래와 상어를 관찰하며 도감을 채우는 3D 바다 탐험", "category": "게임", "tier": "A", "url": "https://abyssal-ocean-kohl.vercel.app", "topics": ["game"], "featured": true, "visible": true, "section": "service", "capture": true },
+    { "id": "posil", "name": "포실런", "tagline": "강아지와 함께 달리고 쉬는 3D 힐링 러닝", "category": "게임", "tier": "A", "url": "https://hex-aragon.github.io/posil-run/", "repo": "hex-aragon/posil-run", "topics": ["game"], "featured": true, "visible": true, "section": "service", "capture": true },
+    { "id": "doors", "name": "100개의 문: 02:13", "tagline": "단서와 퍼즐로 탈출하는 WebGL 공포 게임", "category": "게임", "tier": "A", "url": "https://household-gods-relocation-bureau.vercel.app", "topics": ["game"], "featured": true, "visible": true, "section": "service", "capture": true },
+    { "id": "pulse", "name": "혈압마라톤", "tagline": "친구와 밀치고 방해하는 멀티플레이 소셜 레이스", "category": "게임", "tier": "A", "url": "https://blood-pressure-marathon-release.vercel.app", "topics": ["game"], "featured": false, "visible": true, "section": "service" },
+
+    { "id": "stateroot", "name": "STATEROOT", "tagline": "Web3 뉴스·한국어 기술 문서·채용·그랜트 포털", "category": "개발자", "tier": "B", "url": "https://stateroot.vercel.app", "topics": ["dev"], "visible": true, "section": "service" },
+    { "id": "hyperdocs", "name": "Hyperliquid 한국어 랩", "tagline": "한국어 개발 문서와 주문 사전검사 도구", "category": "개발자", "tier": "B", "url": "https://hyperliquid-ko.vercel.app", "topics": ["dev"], "visible": true, "section": "service" },
+    { "id": "cantondocs", "name": "Canton Docs Study", "tagline": "Canton·Daml 공식 문서 한국어 병기", "category": "개발자", "tier": "B", "url": "https://cantondocsstudy.vercel.app", "topics": ["dev"], "visible": true, "section": "service" },
+    { "id": "ocean", "name": "Ocean Sentient", "tagline": "해운 뉴스·채용·업무 에이전트 포털", "category": "산업", "tier": "B", "url": "https://ocean-sentient.vercel.app", "topics": ["dev"], "visible": true, "section": "service" },
+    { "id": "kgov", "name": "K-Gov Agent Network", "tagline": "한국 공공데이터를 에이전트 인터페이스로", "category": "개발자", "tier": "B", "url": "https://k-gov-agent-api.vercel.app/api/data-status", "topics": ["dev"], "visible": true, "section": "service" },
+
+    { "id": "voyage", "name": "윤슬", "tagline": "한국 바다와 강을 항해하는 힐링 게임", "category": "게임", "tier": "C", "url": "https://hex-aragon.github.io/korean-blue-voyage/", "repo": "hex-aragon/korean-blue-voyage", "topics": ["game"], "visible": true, "section": "service", "capture": true },
+    { "id": "sky", "name": "바람결", "tagline": "한국의 하늘을 나는 3D 비행", "category": "게임", "tier": "C", "url": "https://hex-aragon.github.io/korea-sky-journey/", "repo": "hex-aragon/korea-sky-journey", "topics": ["game"], "visible": true, "section": "service", "capture": true },
+    { "id": "seoul", "name": "Seoul Night Racer", "tagline": "서울 야경을 달리는 드라이빙", "category": "게임", "tier": "C", "url": "https://hex-aragon.github.io/seoul-night-racer/", "repo": "hex-aragon/seoul-night-racer", "topics": ["game"], "visible": true, "section": "service", "capture": true },
+    { "id": "bluerush", "name": "Blue Rush", "tagline": "수중 레일 레이싱", "category": "게임", "tier": "C", "url": "https://hex-aragon.github.io/blue-rush/", "repo": "hex-aragon/blue-rush", "topics": ["game"], "visible": true, "section": "service", "capture": true },
+    { "id": "flash", "name": "Flash Yard", "tagline": "방 코드로 친구와 붙는 브라우저 FPS", "category": "게임", "tier": "C", "url": "https://hex-aragon.github.io/flash-yard/", "repo": "hex-aragon/flash-yard", "topics": ["game"], "visible": true, "section": "service" },
+    { "id": "pawful", "name": "꼬리의 하루", "tagline": "강아지와 성장하는 2D 횡스크롤", "category": "게임", "tier": "C", "url": "https://hex-aragon.github.io/pawful-days/", "repo": "hex-aragon/pawful-days", "topics": ["game"], "visible": true, "section": "service", "capture": true },
+    { "id": "goyo", "name": "고요", "tagline": "풍경과 명화를 띄우는 전체 화면 액자", "category": "생활", "tier": "C", "url": "https://screensaveer.vercel.app", "topics": ["fortune"], "visible": true, "section": "service" },
+    { "id": "airband", "name": "Air Band", "tagline": "센서로 연주하는 브라우저 드럼", "category": "하드웨어", "tier": "C", "url": "https://hex-aragon.github.io/air-band/", "repo": "hex-aragon/air-band", "topics": ["dev"], "visible": true, "section": "service" },
+    { "id": "otto", "name": "Otto Duck Lab", "tagline": "작은 보행 로봇 제작·학습 기록", "category": "하드웨어", "tier": "C", "url": "https://hex-aragon.github.io/otto-duck-lab/", "repo": "hex-aragon/otto-duck-lab", "topics": ["dev"], "visible": true, "section": "service" },
+
+    { "id": "psea", "name": "한국안전교육진흥회 PSEA", "tagline": "안전교육 과정과 학습 플랫폼(LMS) 구축", "category": "기관 구축", "url": "https://psea-next.vercel.app", "visible": true, "section": "client" },
+    { "id": "sef", "name": "국민안전교육진흥회", "tagline": "안전교육·직무연수·응급처치 교육 안내 사이트 구축", "category": "기관 구축", "url": "https://sef.kr", "repo": "hex-aragon/sef-kr", "visible": true, "section": "client" },
+    { "id": "fda", "name": "FDA Korea", "tagline": "미국 수출 제품의 FDA 등록·서류 준비 안내 사이트 구축", "category": "기관 구축", "url": "https://fdakoreanew.vercel.app", "visible": true, "section": "client" }
+  ]
+}

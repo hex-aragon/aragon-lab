@@ -1,0 +1,76 @@
+/* VOICE occasion-lite: a studio's front window, confident and tidy
+   IDEA a transit line map: each category is a line colour, works are stations on a board
+   PICTURE the board of featured works as coloured station tiles
+   COLOUR white / night #0e1116, red #e6261f, blue #0a5cff, amber #ffb400, green #00a05a
+   TYPE Figtree 800 + Noto Sans KR
+   LAYOUT title left with board right on laptop; stacked title, board, list on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef0f3);--mute:light-dark(#5a616b,#9aa3ae);--line:light-dark(#e3e6ea,#262b33);--soft:light-dark(#f4f6f8,#161a20);--r:#e6261f;--b:#0a5cff;--a:#ffb400;--g:#00a05a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Figtree",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Figtree","Noto Sans KR",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,54px)}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
+h3{font-size:18px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-family:Figtree,sans-serif;font-weight:800;font-size:20px;text-decoration:none}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:99px}
+.links a:hover,.links a:focus-visible{background:var(--soft)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:18px;color:var(--mute);margin-top:16px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0}
+.stats div{font-size:14px;color:var(--mute)}
+.stats b{display:block;font:800 34px/1 Figtree,sans-serif;color:var(--ink)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 16px "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,input:focus-visible,.chip:focus-within,.filters button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:130px;padding:14px;border-radius:14px;color:#fff;text-decoration:none;background:var(--c);overflow:hidden;transition:transform .2s}
+.st:hover{transform:translateY(-3px)}
+.st::before{content:"";position:absolute;top:14px;left:14px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px color-mix(in srgb,#000 22%,var(--c))}
+.st b{font:800 18px/1.15 "Noto Sans KR",sans-serif}
+.st span{font-size:13px;opacity:.9}
+.st.am{color:#111}
+.st.big{grid-column:span 2}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px}
+.filters button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.filters button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;text-decoration:none;background:var(--bg)}
+.card:hover{border-color:var(--c)}
+.card small{font-size:13px;color:var(--mute)}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.card .go{margin-top:auto;padding-top:8px;font-weight:600;font-size:14px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--soft);margin-left:6px;white-space:nowrap}
+.sub{background:var(--ink);color:var(--bg)}
+.sub p{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.sub-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.form{display:flex;flex-direction:column;gap:12px;background:var(--bg);color:var(--ink);padding:22px;border-radius:14px}
+.form label{font-weight:600}
+.form input[type=email]{min-height:48px;font-size:16px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:600;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font-weight:400 !important}
+.chip input{width:18px;height:18px;accent-color:var(--b)}
+.consent{display:flex;gap:8px;align-items:flex-start;font-weight:400 !important;font-size:14px;color:var(--mute)}
+.consent input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--b)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+.msg{min-height:1.5em;margin:0;font-weight:600}
+.msg.ok{color:var(--g)}.msg.err{color:var(--r)}
+.alt-ch a{color:inherit;font-weight:600}
+.about{background:var(--soft)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+.foot{padding-block:28px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero-grid,.sub-grid,.about-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.st{min-height:110px}.st.big{grid-column:span 2}.links a{padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.st{transition:none}}
+[hidden]{display:none !important}

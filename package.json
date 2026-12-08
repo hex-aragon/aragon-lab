@@ -1,0 +1,28 @@
+{
+  "name": "aragon-lab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "project": "node scripts/project.mjs",
+    "check:links": "node automation/check-links.mjs",
+    "content:daily": "node automation/daily-card.mjs",
+    "capture:game": "node automation/capture-game.mjs",
+    "youtube:auth": "node automation/youtube-auth.mjs",
+    "youtube:upload": "node automation/youtube-upload.mjs",
+    "newsletter:draft": "node automation/newsletter-draft.mjs",
+    "report:weekly": "node automation/weekly-report.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "fast-xml-parser": "^5.12.1",
+    "googleapis": "^191.0.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
