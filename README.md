@@ -11,6 +11,7 @@ tools/subscribe-sheet.gs  Google Apps Script (구독자 시트 + 주간 집계)
 automation/           자동화 스크립트
 .github/workflows/    매일·매주 자동 실행
 scripts/project.mjs   작품·기관 사례 켜기/끄기/추가/삭제
+study/                스터디 노트: 덱 내용(decks/*.mjs) → site/study/ 슬라이드 + 해설 영상
 ```
 
 ## 1. 설치·확인 (5분)
@@ -94,3 +95,19 @@ YT_CLIENT_ID=... YT_CLIENT_SECRET=... npm run youtube:auth
 ## 6. 수익화 스위치
 
 `site/projects.json` → `"monetization": { "enabled": false }`. 면책 결정과 사업자등록 이후 `true` 로 바꾸면 허브의 "함께 일하기(외주·교육 문의)" 영역이 열립니다. 테스트가 `false` 를 확인하므로, 바꿀 때 `test/core.test.mjs` 의 해당 줄도 함께 고치세요(실수로 켜지는 것을 막는 장치). 자세한 체크리스트: [docs/monetization-switch.md](docs/monetization-switch.md)
+
+## 7. 스터디 노트 (슬라이드 + 해설 영상)
+
+세미나·교육 자료를 짧은 슬라이드와 장별 해설로 정리해 `허브주소/study/` 에 올립니다. 현재 덱: Web 3.0의 이해.
+
+| 할 일 | 명령 |
+|---|---|
+| 덱 내용 고치기 | `study/decks/<id>.mjs` 수정 (장마다 `note` = 해설·내레이션) |
+| 슬라이드 다시 만들기 | `npm run study:build` → `site/study/` (커밋하면 Vercel에 반영) |
+| 해설 영상 만들기 | `npm run study:video` (한 덱만: `-- --id web3`) → `out/study/<id>/` |
+
+- 영상 출력: `<id>.mp4`(1920×1080, 화면 자막 포함) · `<id>.srt`(유튜브 자막 업로드용) · `<id>-script.md`(녹음 대본 + 유튜브 챕터).
+- 직접 목소리를 입히려면 `-- --clean` 으로 자막 없는 영상을 만들고, 대본을 읽어 녹음한 뒤 편집기에서 합치세요. 배경음은 `-- --bgm 파일.mp3`.
+- 휴대폰에서는 자동으로 읽기 모드(세로 스크롤 + 해설 펼침), PDF 버튼으로 한 장씩 저장할 수 있습니다.
+- 남의 자료를 정리한 덱은 출처를 표지에 밝히고, 원문 문장·이미지를 그대로 옮기지 않습니다. 공개 전에 주최 측 공개 범위를 확인하세요.
+- `npm test` 가 덱 형식, 해설 유무, `site/study/` 빌드가 최신인지 확인합니다.
