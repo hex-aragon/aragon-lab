@@ -15,7 +15,7 @@ a{color:inherit}
 .bar button:focus-visible,.bar a:focus-visible,.nav button:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 .count{font-variant-numeric:tabular-nums;color:#aab2bc;white-space:nowrap}
 /* 발표 모드 */
-.deck{position:fixed;inset:52px 0 0 0;display:grid;place-items:center;overflow:hidden}
+.deck{position:fixed;inset:52px 0 0 0;display:grid;grid-template:100% / 100%;place-items:center;overflow:hidden}
 .stage{position:relative;width:1600px;height:900px;transform-origin:center center;flex:none}
 .slide{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;padding:calc(var(--u)*70) calc(var(--u)*96) calc(var(--u)*64) calc(var(--u)*128);overflow:hidden}
 .slide.on{display:flex}
